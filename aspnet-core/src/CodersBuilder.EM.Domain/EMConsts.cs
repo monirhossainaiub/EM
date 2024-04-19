@@ -2,7 +2,7 @@
 
 public static class EMConsts
 {
-    public const string DbTablePrefix = "EM";
+    public const string DbTablePrefix = "App";
 
     public const string DbSchema = null;
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CodersBuilder.EM.Enums;
+using System;
 using Volo.Abp.Domain.Entities.Auditing;
 
 namespace CodersBuilder.EM.Students
@@ -11,8 +12,8 @@ namespace CodersBuilder.EM.Students
         public string ContactNumber { get; set; }
         public string Address { get; set; }
         public string Email { get; set; }
-        public string Gender { get; set; }
-        public DateTime EnrollmentDate { get; set; }
+        public Gender Gender { get; set; }
+        public DateTime? EnrollmentDate { get; set; } = DateTime.Now; 
         public float Grade { get; set; }
     }
 }

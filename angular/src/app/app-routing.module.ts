@@ -25,6 +25,9 @@ const routes: Routes = [
     loadChildren: () =>
       import('@abp/ng.setting-management').then(m => m.SettingManagementModule.forLazy()),
   },
+  { path: 'students', loadChildren: () => import('./student/student.module').then(m => m.StudentModule) },
+  { path: 'groups', loadChildren: () => import('./group/group.module').then(m => m.GroupModule) },
+  { path: 'classes', loadChildren: () => import('./class/class.module').then(m => m.ClassModule) },
 ];
 
 @NgModule({

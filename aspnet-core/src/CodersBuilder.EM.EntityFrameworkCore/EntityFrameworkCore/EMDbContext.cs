@@ -13,6 +13,10 @@ using Volo.Abp.SettingManagement.EntityFrameworkCore;
 using Volo.Abp.TenantManagement;
 using Volo.Abp.TenantManagement.EntityFrameworkCore;
 using CodersBuilder.EM.Students;
+using Volo.Abp.EntityFrameworkCore.Modeling;
+using CodersBuilder.EM.Groups;
+using CodersBuilder.EM.Classes;
+using System.Reflection.Emit;
 
 namespace CodersBuilder.EM.EntityFrameworkCore;
 
@@ -50,6 +54,11 @@ public class EMDbContext :
 
     // Student Management
     public DbSet<Student> Students { get; set; }
+    public DbSet<Group> Groups { get; set; }
+    public DbSet<Class> Classes { get; set; }
+
+    //No need this because, all action is performed by classEntity
+    public DbSet<ClassGroup> ClassGroups { get; set; }
 
     // Tenant Management
     public DbSet<Tenant> Tenants { get; set; }
@@ -91,6 +100,63 @@ public class EMDbContext :
         {
             s.ToTable(EMConsts.DbTablePrefix + "Students",
                 EMConsts.DbSchema);
+            s.ConfigureByConvention(); //auto configure for the base class props (allways use it for all entities)
+            s.Property(x => x.Name).IsRequired().HasMaxLength(StudentConsts.MaxNameLength);
+            s.Property(x => x.RollNumber).IsRequired();
+            s.Property(x => x.ContactNumber).HasMaxLength(StudentConsts.MaxContactNumberLength).IsRequired(false);
+            s.Property(x => x.Address).HasMaxLength(StudentConsts.MaxAddressLength).IsRequired(false); 
+            s.Property(x => x.Email).HasMaxLength(StudentConsts.MaxEmailLength).IsRequired(false);
+            s.Property(x => x.Gender).IsRequired();
+            s.Property(x => x.EnrollmentDate).IsRequired().IsRequired(false);
+        });
+
+        //Group
+        builder.Entity<Group>(g =>
+        {
+            g.ToTable(EMConsts.DbTablePrefix + "Groups",
+                EMConsts.DbSchema);
+
+            g.ConfigureByConvention();
+
+            // Define unique index for the Name property
+            g.HasIndex(x => x.Name).IsUnique();
+            g.Property(x => x.Name)
+                .IsRequired()
+                .HasMaxLength(GroupConsts.MaxNameLength);
+        });
+
+        //Class
+        builder.Entity<Class>(c =>
+        {
+            c.ToTable(EMConsts.DbTablePrefix + "Classes",
+                EMConsts.DbSchema);
+
+            c.ConfigureByConvention();
+
+            // Define unique index for the Name property
+            c.HasIndex(x => x.Name).IsUnique();
+            c.Property(x => x.Name).IsRequired().HasMaxLength(ClassConsts.MaxNameLength);
+
+            //many-to-many relationship with Category table => BookCategories
+            c.HasMany(x => x.Groups).WithOne().HasForeignKey(x => x.ClassId).IsRequired();
+        });
+
+        //define composite key
+        builder.Entity<ClassGroup>(cg =>
+        {
+            cg.ToTable(EMConsts.DbTablePrefix + "ClassGroups",
+                EMConsts.DbSchema);
+
+            cg.ConfigureByConvention();
+
+            //define composite key
+            cg.HasKey(x => new { x.ClassId, x.GroupId });
+
+            //many-to-many configuration
+            cg.HasOne<Class>().WithMany(x => x.Groups).HasForeignKey(x => x.ClassId).IsRequired();
+            cg.HasOne<Group>().WithMany().HasForeignKey(x => x.GroupId).IsRequired();
+
+            cg.HasIndex(x => new { x.ClassId, x.GroupId });
         });
     }
 }

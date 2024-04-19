@@ -15,6 +15,31 @@ function configureRoutes(routesService: RoutesService) {
         order: 1,
         layout: eLayoutType.application,
       },
+      {
+        path: '/student-management',
+        name: '::Menu:StudentManagement',
+        iconClass: 'fas fa-people',
+        order: 2,
+        layout: eLayoutType.application,
+      },
+      {
+        path: '/students',
+        name: '::Menu:Students',
+        parentName: '::Menu:StudentManagement',
+        layout: eLayoutType.application
+      },
+      {
+        path: '/groups',
+        name: '::Menu:Groups',
+        parentName: '::Menu:StudentManagement',
+        layout: eLayoutType.application
+      },
+      {
+        path: '/classes',
+        name: '::Menu:Classes',
+        parentName: '::Menu:StudentManagement',
+        layout: eLayoutType.application
+      }
     ]);
   };
 }

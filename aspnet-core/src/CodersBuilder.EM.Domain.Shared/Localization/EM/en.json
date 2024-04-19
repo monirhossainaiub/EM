@@ -1,8 +1,57 @@
 {
-  "culture": "en",
-  "texts": {
+  "Culture": "en",
+  "Texts": {
     "Menu:Home": "Home",
     "Welcome": "Welcome",
-    "LongWelcomeMessage": "Welcome to the application. This is a startup project based on the ABP framework. For more information, visit abp.io."
+    "LongWelcomeMessage": "Welcome to the application. This is a startup project based on the ABP framework. For more information, visit abp.io.",
+
+    "Menu:StudentManagement": "Student Management",
+    "Menu:Students": "Students",
+    "Menu:Groups": "Groups",
+    "Menu:Classes": "Classes",
+
+    //Common
+    "Actions": "Actions",
+    "Close": "Close",
+    "Delete": "Delete",
+    "Edit": "Edit",
+    "AreYouSure": "Are you sure?",
+    "AreYouSureToDelete": "Are you sure you want to delete this item?",
+    "Name": "Name",
+
+    //Enum
+    //Gender
+    "Enum:Gender.0": "Male",
+    "Enum:Gender.1": "Female",
+    "Enum:Gender.2": "None",
+
+    //Student properties
+    "PublishDate": "Publish date",
+    "NewStudent": "New Student",
+    "Type": "Type",
+    "Price": "Price",
+    "CreationTime": "Creation time",
+    "Student:Name": "Name",
+    "Student:RollNumber": "Roll Number",
+    "Student:DateOfBirth": "Date of Birth",
+    "Student:ContactNumber": "Contact Number",
+    "Student:Address": "Address",
+    "Student:Email": "Email",
+    "Student:Gender": "Gender",
+    "Student:EnrollmentDate": "Enrollment Date",
+    "Student:Grade": "Grade",
+
+    //Group properties
+    "NewGroup": "New Group",
+
+    //Class
+    "NewClass": "New Class",
+
+    //Class Group mapper
+    "ClassGroup": "Class Group",
+    "ClassGroupMapp": "Mapp Class to Group",
+    "ClassName": "Class",
+    "GroupName": "Group"
+
   }
 }
